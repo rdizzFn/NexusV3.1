@@ -82,7 +82,16 @@ public class Cadete : Personaje
 
     public override double RecibirDano(double cantidad)
     {
-        // Aplica las reglas de daño del cadete.
+        if (cantidad < 0) cantidad = 0;
+        UltimoAbsorbido = 0;
+        if (Escudo > 0)
+        {
+            double absorbido = Math.Min(Escudo, cantidad);
+            Escudo -= absorbido;
+            cantidad -= absorbido;
+            UltimoAbsorbido = absorbido;
+        }
+        return base.RecibirDano(cantidad);
     }
 }
 ```
@@ -133,21 +142,25 @@ protected override void OnKeyDown(KeyEventArgs e)
 ```csharp
 public static void Guardar(DatosPartida d)
 {
-    if (d.PartidaId <= 0)
-    {
-        Crear(d);
-        return;
-    }
+    if (d.PartidaId <= 0) { Crear(d); return; }
 
     using (SqlConnection cn = ConexionBD.Abrir())
     using (SqlTransaction tx = cn.BeginTransaction())
     {
         try
         {
-            // Actualiza la cabecera de la partida.
-            // Reemplaza los datos relacionados del inventario,
-            // misiones, zonas y estadísticas.
-            // Los comandos utilizan la misma conexión y transacción.
+            using (SqlCommand cmd = new SqlCommand(
+                "UPDATE dbo.Partidas SET " + set +
+                " WHERE PartidaId=@PartidaId", cn, tx))
+            {
+                ParametrosCabecera(cmd, d);
+                cmd.Parameters.AddWithValue("@PartidaId", d.PartidaId);
+                if (cmd.ExecuteNonQuery() == 0)
+                    throw new ErrorBaseDatos("La partida ya no existe.");
+            }
+
+            BorrarHijos(cn, tx, d.PartidaId);
+            EscribirHijos(cn, tx, d);
             tx.Commit();
         }
         catch
