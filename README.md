@@ -5,6 +5,21 @@ NEXUS pasó de ser una simulación de consola a un **videojuego 2D de acción y 
 <escape>></escape>
 > **Estado del proyecto:** NEXUS cuenta con una versión candidata para pruebas externas: **v1.0.0-rc.1**. El proyecto se compiló correctamente en Visual Studio y se publicó un paquete ejecutable en GitHub Releases. La conexión con SQL Server está configurada para el entorno local de desarrollo. Las pruebas externas permitirán identificar errores, problemas de ejecución y aspectos que todavía necesiten mejoras.
 
+
+## Documentación del proyecto
+
+La documentación de diseño y evolución técnica se encuentra en la carpeta `docs/`:
+
+- [Diseño del juego](docs/diseno-del-juego.md): visión, ciclo principal, mecánicas, wireframes, navegación, experiencia de usuario y alcance.
+- [Arquitectura actual](docs/arquitectura-actual.md): clases, funcionalidades y limitaciones verificadas en el código.
+- [Arquitectura propuesta](docs/arquitectura-propuesta.md): separación entre presentación, lógica del juego, servicios y acceso a datos.
+- [Modelo de datos propuesto](docs/modelo-de-datos-propuesto.md): entidades, relaciones y estrategia de guardado/recuperación con SQL Server.
+- [Análisis técnico](docs/analisis-tecnico.md): alternativas, ventajas, desventajas, decisiones, fuentes técnicas y verificación de información.
+- [Evidencias](docs/evidencias/README.md): organización de bocetos y capturas de pruebas reales.
+
+Los wireframes incluidos en el documento de diseño son propuestas de distribución; no deben confundirse con capturas de pantallas funcionales. Las pruebas de conexión y recuperación deben respaldarse con evidencias obtenidas al ejecutar el proyecto.
+
+
 ---
 
 ## 1. Requisitos
