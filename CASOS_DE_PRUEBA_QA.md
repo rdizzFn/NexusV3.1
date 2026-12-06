@@ -8,7 +8,17 @@
 
 Comprobar que las principales funciones de NEXUS funcionan correctamente y detectar errores antes de publicar una versión final.
 
-## 2. Casos de prueba
+## 2. Datos de prueba
+
+No se entregan cuentas ni credenciales predefinidas. Cada evaluador puede crear un perfil de prueba desde el propio juego.
+
+- **Nombre sugerido del perfil:** `QA_Explorador_01`
+- **Nombre sugerido de la partida:** `Prueba_RC1`
+- Utilizar datos ficticios y no información personal.
+- Para probar guardado y carga, se necesita SQL Server con `NexusDB` configurada y una cadena de conexión válida.
+- Si no se dispone de SQL Server, se pueden probar las funciones del juego que no requieren persistencia y marcar guardado/carga como **No probado**.
+
+## 3. Casos de prueba
 
 | ID | Prueba | Resultado esperado |
 |---|---|---|
@@ -29,7 +39,7 @@ Comprobar que las principales funciones de NEXUS funcionan correctamente y detec
 | QA-15 | Cambiar la configuración | Las opciones seleccionadas se aplican correctamente. |
 | QA-16 | Activar pantalla completa | El juego se muestra en pantalla completa. |
 
-## 3. Registro de resultados
+## 4. Registro de resultados
 
 Para cada prueba se debe indicar uno de estos estados:
 
@@ -37,7 +47,7 @@ Para cada prueba se debe indicar uno de estos estados:
 - **Fallido:** la función presenta un error.
 - **No probado:** no se pudo realizar la prueba.
 
-## 4. Reporte de incidencias
+## 5. Reporte de incidencias
 
 Cuando una prueba falle, registrar:
 
@@ -48,7 +58,7 @@ Cuando una prueba falle, registrar:
 - Resultado obtenido.
 - Captura de pantalla, si es posible.
 
-## 5. Observaciones
+## 6. Observaciones
 
 Las pruebas de guardado y carga requieren que SQL Server esté instalado y que la conexión con `NexusDB` funcione correctamente.
 
