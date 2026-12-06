@@ -11,6 +11,7 @@ NEXUS pasó de ser una simulación de consola a un **videojuego 2D de acción y 
 
 ### Para ejecutar la versión publicada
 - Windows 10 o Windows 11 de 64 bits.
+- **Microsoft .NET 10 Desktop Runtime (x64)** instalado. La publicación RC1 utiliza el modelo *framework-dependent*, por lo que necesita este runtime; no es necesario instalar Visual Studio.
 - Descargar y extraer el paquete ejecutable de la versión RC1.
 - Para las funciones de guardado y carga, disponer de SQL Server con la base de datos `NexusDB` correctamente configurada y una cadena de conexión válida.
 
