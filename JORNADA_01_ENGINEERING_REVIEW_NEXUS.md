@@ -149,7 +149,13 @@ public static void Guardar(DatosPartida d)
     {
         try
         {
-            string set = "Estado=@Estado, FechaModificacion=SYSDATETIME()";
+            string set = "JugadorId=@JugadorId, NombrePartida=@NombrePartida, ExploradorId=@ExploradorId, DificultadId=@DificultadId, " +
+                "NombreCadete=@NombreCadete, Edad=@Edad, RealidadOrigen=@RealidadOrigen, Nivel=@Nivel, Experiencia=@Experiencia, " +
+                "Energia=@Energia, EnergiaMaxima=@EnergiaMaxima, Estabilidad=@Estabilidad, Escudo=@Escudo, CargasModulo=@CargasModulo, " +
+                "Anomalias=@Anomalias, ResonanciaActivada=@ResonanciaActivada, GuardianActivado=@GuardianActivado, " +
+                "GuardianDerrotado=@GuardianDerrotado, ZonaGuardian=@ZonaGuardian, ZonaActual=@ZonaActual, PosX=@PosX, PosY=@PosY, " +
+                "CheckpointZona=@CheckpointZona, CheckpointX=@CheckpointX, CheckpointY=@CheckpointY, TiempoJugadoSeg=@TiempoJugadoSeg, " +
+                "Estado=@Estado, FechaModificacion=SYSDATETIME()";
             using (SqlCommand cmd = new SqlCommand(
                 "UPDATE dbo.Partidas SET " + set +
                 " WHERE PartidaId=@PartidaId", cn, tx))
