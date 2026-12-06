@@ -149,6 +149,7 @@ public static void Guardar(DatosPartida d)
     {
         try
         {
+            string set = "Estado=@Estado, FechaModificacion=SYSDATETIME()";
             using (SqlCommand cmd = new SqlCommand(
                 "UPDATE dbo.Partidas SET " + set +
                 " WHERE PartidaId=@PartidaId", cn, tx))
