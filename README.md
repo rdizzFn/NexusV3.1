@@ -210,12 +210,15 @@ Esta versión candidata se publica para que otros estudiantes puedan probar el f
 ### 10.1. Preparación
 
 1. Acceder al enlace de [NEXUS v1.0.0-rc.1](https://github.com/rdizzFn/NexusV3.1/releases/tag/v1.0.0-rc.1).
-2. Descargar el paquete ejecutable.
-3. Extraer los archivos.
-4. Ejecutar `NEXUS.exe`.
-5. Probar las funciones disponibles del juego.
+2. Descargar el archivo `publish.zip`.
+3. Extraer todo su contenido en una carpeta.
+4. Comprobar que el equipo cumple los requisitos indicados en la sección 1.
+5. Ejecutar `NEXUS.exe`.
+6. Crear un perfil de prueba y comenzar a probar las funciones disponibles.
 
-Para comprobar las funciones de guardado y carga, también se necesita una instancia de SQL Server con la base de datos `NexusDB` y una conexión correctamente configurada.
+El documento [CASOS_DE_PRUEBA_QA.md](CASOS_DE_PRUEBA_QA.md) contiene los casos de prueba detallados, los datos ficticios sugeridos y el formato para registrar los resultados.
+
+Para comprobar las funciones de guardado y carga, también se necesita una instancia de SQL Server con la base de datos `NexusDB` y una cadena de conexión correctamente configurada. Si no se dispone de SQL Server, esas dos pruebas deben marcarse como **No probado**.
 
 ### 10.2. Funciones que deben probarse
 
@@ -233,9 +236,15 @@ Para comprobar las funciones de guardado y carga, también se necesita una insta
 - Guardado y recuperación de partidas, con SQL Server configurado.
 - Audio y pantalla completa.
 
-### 10.3. Reporte de errores
+### 10.3. Registro de resultados e incidencias
 
-Si se encuentra un error durante las pruebas, se recomienda registrar:
+En el documento de casos de prueba, cada evaluador debe marcar cada prueba con uno de estos estados:
+
+- **Aprobado:** la función se comportó como se esperaba.
+- **Fallido:** se presentó un error.
+- **No probado:** no fue posible realizar la prueba.
+
+Si una prueba falla, registrar:
 
 - La función que se estaba utilizando.
 - Los pasos realizados antes de que apareciera el error.
