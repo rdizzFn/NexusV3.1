@@ -96,6 +96,10 @@ Si se utiliza SQL Server Express u otra instancia, se debe modificar el nombre d
 
 ---
 
+## Documentación técnica
+
+- [Persistencia con SQL Server](PERSISTENCIA_SQL_SERVER.md): modelo de datos, scripts, arquitectura, implementación, pruebas y pasos de reproducción.
+
 ## 5. Guardar y recuperar una partida
 
 El sistema permite guardar el progreso del jugador y recuperarlo posteriormente.
